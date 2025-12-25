@@ -1,0 +1,93 @@
+@extends('customer.layout.master')
+
+@section('title', 'Chi tiết đơn hàng')
+
+@section('body')
+    <section class="checkout-section section-padding">
+        <div class="my-container2">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h3 class="mb-30">Thông tin giao hàng</h3>
+                    <div class="shipping-wrapper">
+                        <div class="form-group">
+                            <label for="fullname">Họ tên</label>
+                            <input class="form-control" name="user_fullname" value="{{$order->user_fullname}}" type="text" placeholder="Họ tên" id="fullname" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="phonenumber">Số điện thoại</label>
+                            <input class="form-control" type="number" value="{{$order->user_phonenumber}}" name="user_phonenumber" placeholder="Số điện thoại" id="phonenumber" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input class="form-control" type="text" value="{{$order->user_email}}" name="user_email" placeholder="Email" id="email" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Địa chỉ</label>
+                            <input class="form-control" type="text" value="{{$order->user_address}}" name="user_address" placeholder="Địa chỉ" id="address" disabled>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="country">Quốc gia</label>
+                                    <input class="form-control" type="text" value="{{$order->user_country}}"  name="user_country" placeholder="Quốc gia" id="country" disabled>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="postcode">Mã bưu điện</label>
+                                    <input class="form-control" type="number" value="{{$order->user_postcode}}" name="user_postcode" placeholder="Mã bưu điện" id="postcode" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="return-cart" href="/my-account/order">
+                        <ion-icon name="arrow-back-outline"></ion-icon>
+                        <div class="title">Quay lại</div>
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-30">Đơn hàng của bạn</h3>
+                    <div class="order-total">
+                        <ul class="order-table">
+                            <li class=" text-uppercase">Sản phẩm <span>Tổng</span></li>
+                            @foreach ($order->orderDetails as $orderDetail)
+                            <li class="fw-normal">
+                                <div hret class="d-flex align-items-center">
+                                    <div class="product-thumbnail_checkout">
+                                        <a href="/{{ $orderDetail->productDetail->product->slug }}.html">
+                                            <img src="/{{ $orderDetail->productDetail->colorImg_1 }}" alt="{{ $orderDetail->productDetail->product->productname }}">
+                                        </a>
+                                        <span>{{ $orderDetail->quantity }}</span>
+                                    </div>
+                                    <div class="product-detail_checkout">
+                                        <a href="/{{$orderDetail->productDetail->product->slug }}.html">{{ $orderDetail->productDetail->product->productname }}</a>
+                                        <div class="d-flex">
+                                            <p>Màu: {{$orderDetail->productDetail->color}} </p>
+                                            <p style="margin-left: 10px">Kích thước: {{$orderDetail->productDetail->size}} </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span>${{ number_format($orderDetail->quantity * $orderDetail->unit_price, 2) }}</span>
+                            </li>
+                            @endforeach
+                            <?php
+                                $subTotal = 0;
+                                foreach($order->orderDetails as $orderDetail){
+                                    $subTotal += ($orderDetail->quantity * $orderDetail->unit_price);
+                                }
+                                $total = $subTotal - ($subTotal * $order->discount / 100);
+                            ?>
+                            <li class="fw-normal text-uppercase">Tạm tính <span>{{formatPrice($subTotal, 0)}}</span></li>
+                            <li class="total-price text-uppercase">Tổng cộng <span>{{formatPrice($total, 0)}}</span></li>
+                        </ul>
+                        <div class="payment-method-wrapper">
+                            <h4 class="mb-15">Phương thức thanh toán</h4>
+                            <span class="text-uppercase">{{$order->payment}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    @include('customer.component.shipping_banner')
+@endsection

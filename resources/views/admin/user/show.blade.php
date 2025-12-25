@@ -1,0 +1,71 @@
+@extends('admin.layout.master')
+
+@section('title','Thông tin tài khoản')
+
+@section('body')
+
+    <div class="details details2">
+        <div class="recentOrders">
+            <div class="cardHeader">
+                <h2>Thông tin tài khoản #{{$user->id}}</h2>
+            </div>
+            <div class="profile-wrapper">
+                <div class="row">
+                    <div class="col-4 position-relative border-right">
+                        <div class="avatar">
+                            <div class="avatar-img">
+                                <img src="{{ $user->avatar ?? 'storage/uploads/user/2022/11/15/no_avatar.png' }}" alt="">
+                            </div>
+                            <div class="avatar-name">{{ $user->fullname }}</div>
+                            <div class="text-center">{{level($user->level)}}</div>
+                        </div>
+                        <a class="backToHome" href="./admin/user ">
+                            <span class="icon"><ion-icon name="chevron-back-outline"></ion-icon></span>
+                            <span class="title">Quay lại</span>
+                        </a>
+                    </div>
+                    <div class="col-8">
+                        <div class="profile-details">
+                            <div class="form-group">
+                                <label for="fullNameAdmin">Họ tên
+                                </label>
+                                <input disabled type="text" id="fullNameAdmin" value="{{ $user->fullname }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="phoneNumberAdmin">Số điện thoại
+                                </label>
+                                <input disabled type="number" id="phoneNumberAdmin" value="{{ $user->phonenumber }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Giới tính
+                                </label>
+                                <input disabled type="text" id="gender" value="{{ gender($user->gender) }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="addressAdmin">Địa chỉ
+                                </label>
+                                <input disabled type="text" id="addressAdmin" value="{{ $user->address }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="emailAdmin">Email
+                                </label>
+                                <input disabled type="text" id="emailAdmin" value="{{ $user->email }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="userLevel">Quyền hạn
+                                </label>
+                                <input disabled type="text" id="userLevel" value="{{level($user->level)}}" readonly>
+                            </div>
+                        </div>
+                        <form action="/admin/user/delete/{{$user->id}}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btnSaveProfile">Xóa</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            
+@endsection

@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Validator;
+use Hash;
+
+class ProfileController extends Controller
+{
+    public function index(){
+        return view('admin.profile.index');
+    }
+
+    public function update(Request $request){
+        Auth::user()->fill($request->all())->save();
+        return redirect()->back()->with('success','THÀNH CÔNG: Hồ sơ của bạn đã được cập nhật!');
+    }
+
+    public function changePassword(){
+        return view('admin.profile.changePassword');
+    }
+
+    public function changePasswordPost(Request $request){
+        $validator = Validator::make($request->all(), [
+            'current_password' => 'required',
+            'password' =>'required|confirmed|min:6',
+            'password_confirmation' =>'required|min:6'
+        ]);
+        if ($validator->fails()) {
+            return back()->withErrors($validator);
+        }
+
+        if(Auth::attempt([
+            'email' => Auth::user()->email,
+            'password' => $request->input('current_password')
+        ])){
+            Auth::user()->password = Hash::make($request->input('password'));
+            Auth::user()->save();
+            Auth::logout();
+            return redirect()->route('login')->with('success', 'THÀNH CÔNG: Mật khẩu của bạn đã được thay đổi thành công');
+        }
+        else{
+            return back()->with('error2', 'Mật khẩu không đúng');
+        };
+    }
+}
