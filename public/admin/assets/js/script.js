@@ -173,10 +173,10 @@ $(document).ready( function(e){
                     status.addClass("inprogress")
                     status.text("In Progress")
                     
-                    createNotify('success', 'Order confirmation successfully!')
+                    createNotify('success', 'Xác nhận đơn hàng thành công!')
                 },
                 error:function(){
-                    createNotify('error', 'Order confirmation failed!')
+                    createNotify('error', 'Xác nhận đơn hàng không thành công!')
                 }
             })
         })

@@ -1,41 +1,74 @@
 @extends('customer.layout.master')
 
+<<<<<<< HEAD
 @section('title',  'Liên hệ' )
+=======
+@section('title',  'Contact' )
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
 
 @section('body')
 
     <section class="contact-section section-padding">
         <div class="my-container2">
             <div class="section-heading text-center">
+<<<<<<< HEAD
                 <h2 class="section-heading-title">Liên hệ với chúng tôi</h2>
             </div>
             <div class="main-contact-area position-relative">
                 <div class="contact-form">
                     <h3 class="contact-form-title mb-30">Liên hệ</h3>
+=======
+                <h2 class="section-heading-title">Get In Touch</h2>
+            </div>
+            <div class="main-contact-area position-relative">
+                <div class="contact-form">
+                    <h3 class="contact-form-title mb-30">Contact Us</h3>
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                     <form class="contact-form-inner" action="#">
                         <div class="row">
                             <div class="col-lg-6 col-md-6">
                                 <div class="contact-form-list mb-20">
+<<<<<<< HEAD
                                     <label class="contact-form-label" for="firstname">Tên 
                                         <span class="contact-form-label-star">*</span>
                                     </label>
                                     <input class="contact-form-input" name="firstname" id="firstname" placeholder="Tên của bạn" type="text">
+=======
+                                    <label class="contact-form-label" for="firstname">First Name 
+                                        <span class="contact-form-label-star">*</span>
+                                    </label>
+                                    <input class="contact-form-input" name="firstname" id="firstname" placeholder="Your First Name" type="text">
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-6">
                                 <div class="contact-form-list mb-20">
+<<<<<<< HEAD
                                     <label class="contact-form-label" for="lastname">Họ 
                                         <span class="contact-form-label-star">*</span>
                                     </label>
                                     <input class="contact-form-input" name="firstname" id="lastname" placeholder="Họ của bạn" type="text">
+=======
+                                    <label class="contact-form-label" for="lastname">Last Name 
+                                        <span class="contact-form-label-star">*</span>
+                                    </label>
+                                    <input class="contact-form-input" name="firstname" id="lastname" placeholder="Your Last Name" type="text">
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-6">
                                 <div class="contact-form-list mb-20">
+<<<<<<< HEAD
                                     <label class="contact-form-label" for="phonenumber">Số điện thoại 
                                         <span class="contact-form-label-star">*</span>
                                     </label>
                                     <input class="contact-form-input" name="firstname" id="phonenumber" placeholder="Số điện thoại" type="text">
+=======
+                                    <label class="contact-form-label" for="phonenumber">Phone Number 
+                                        <span class="contact-form-label-star">*</span>
+                                    </label>
+                                    <input class="contact-form-input" name="firstname" id="phonenumber" placeholder="Phone Number" type="text">
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-6">
@@ -48,6 +81,7 @@
                             </div>
                             <div class="col-12">
                                 <div class="contact-form-list mb-15">
+<<<<<<< HEAD
                                     <label class="contact-form-label" for="message">Viết tin nhắn của bạn
                                         <span class="contact-form-label-star">*</span>
                                     </label>
@@ -56,11 +90,25 @@
                             </div>
                         </div>
                         <button class="contact-form-btn primary-btn" type="submit">Gửi ngay</button>
+=======
+                                    <label class="contact-form-label" for="message">Write Your Message
+                                        <span class="contact-form-label-star">*</span>
+                                    </label>
+                                    <textarea class="contact-form-textarea" name="message" id="message" placeholder="Write Your Message"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="contact-form-btn primary-btn" type="submit">Submit Now</button>
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                     </form>
                 </div>
                 <div class="contact-info">
                     <div class="contact-info-item">
+<<<<<<< HEAD
                         <h3 class="contact-info-content-title text-white mb-15">Số điện thoại</h3>
+=======
+                        <h3 class="contact-info-content-title text-white mb-15">Phone Number</h3>
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                         <div class="contact-info-item-inner d-flex align-items-center">
                             <div class="contact-info-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="31.568" height="31.128" viewBox="0 0 31.568 31.128">
@@ -79,7 +127,11 @@
                         </div>
                     </div>
                     <div class="contact-info-item">
+<<<<<<< HEAD
                         <h3 class="contact-info-content-title text-white mb-15">Địa chỉ email</h3>
+=======
+                        <h3 class="contact-info-content-title text-white mb-15">Email Address</h3>
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                         <div class="contact-info-item-inner d-flex align-items-center">
                             <div class="contact-info-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="31.57" height="31.13" viewBox="0 0 31.57 31.13">
@@ -98,7 +150,11 @@
                         </div>
                     </div>
                     <div class="contact-info-item">
+<<<<<<< HEAD
                         <h3 class="contact-info-content-title text-white mb-15">Địa chỉ cửa hàng</h3>
+=======
+                        <h3 class="contact-info-content-title text-white mb-15">Store Location</h3>
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                         <div class="contact-info-item-inner d-flex align-items-center">
                             <div class="contact-info-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="31.57" height="31.13" viewBox="0 0 31.57 31.13">
@@ -109,13 +165,21 @@
                             </div>
                             <div class="contact-info-content">
                                 <p class="contact-info-content-desc text-white">
+<<<<<<< HEAD
                                     175 Tây Sơn, P. Trung Liệt, Q. Đống Đa, TP. Hà Nội. 
+=======
+                                    175 Tay Son, P. Trung Liet, Q. Dong Da, TP. Ha Noi. 
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                                 </p>
                             </div>
                         </div>
                     </div>
                     <div class="contact-info-item">
+<<<<<<< HEAD
                         <h3 class="contact-info-content-title text-white mb-15">Theo dõi chúng tôi</h3>
+=======
+                        <h3 class="contact-info-content-title text-white mb-15">Follow Us</h3>
+>>>>>>> a52d2f1613bdb7569e43042d28a679b2ce3e78fd
                         <ul class="contact-info-social d-flex">
                             <li class="contact-info-social-list">
                                 <a class="contact-info-social-icon" target="_blank" href="https://www.facebook.com">

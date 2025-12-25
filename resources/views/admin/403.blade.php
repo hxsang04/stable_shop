@@ -1,6 +1,6 @@
 @extends('admin.layout.master')
 
-@section('title', '403 Không được phép')
+@section('title', '403 Forbidden')
 
 @section('body')
 

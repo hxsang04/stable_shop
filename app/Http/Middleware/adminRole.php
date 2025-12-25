@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Auth;
-class adminRole
+class AdminRole
 {
     /**
      * Handle an incoming request.
