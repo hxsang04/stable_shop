@@ -12,11 +12,17 @@ class VNPay
      * config.php
      *
      */
-
-    static $vnp_TmnCode = "LMUSKKV7"; //Mã website tại VNPAY
-    static $vnp_HashSecret = "VXNMVWSBDPPRFTYJEYUEDPGNXZLMYOJY"; //Chuỗi bí mật
+    protected static $vnp_TmnCode;
+    protected static $vnp_HashSecret;
     static $vnp_Url = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
-    static $vnp_Returnurl = "/checkout/vnPayCheck"; //Chú ý cấu hình env('APP_URL') khi sử dụng biến này.
+    static $vnp_Returnurl = "/checkout/vnPayCheck";
+
+    protected static function init()
+    {
+        self::$vnp_TmnCode = env('VNP_TMNCODE');
+        self::$vnp_HashSecret = env('VNP_HASHSECRET');
+
+    }
 
     /**
      * vnpay_create_payment.php
@@ -34,6 +40,7 @@ class VNPay
      */
     public static function vnpay_create_payment(array $data)
     {
+        self::init();
         error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
         date_default_timezone_set('Asia/Ho_Chi_Minh');
 
